@@ -104,7 +104,7 @@ export function renderAbout(): HTMLElement {
 
   const ctaText = document.createElement('p');
   ctaText.className = 'cta-text';
-  ctaText.textContent = 'Романы, фантастика и детективы — выбирайте по настроению.';
+  ctaText.textContent = 'Детективы, антиутопии и ужасы — выбирайте по настроению.';
 
   ctaContent.append(ctaTitle, ctaText);
 
