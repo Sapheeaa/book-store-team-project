@@ -21,7 +21,7 @@ export function renderAbout(): HTMLElement {
   const heroText = document.createElement('p');
   heroText.className = 'hero-text';
   heroText.textContent =
-    'Место, где легко найти свою следующую историю. Мы собрали любимые книги, чтобы выбирать было приятно, а читать — ещё приятнее.';
+    'Book Shop — это учебный командный SPA-проект книжного интернет-магазина на TypeScript. Приложение позволяет пользователю просматривать каталог книг, искать их по названию, применять фильтры по жанрам и цене, а также добавлять понравившиеся экземпляры в корзину. В корзине реализован полный цикл управления заказом: изменение количества, удаление товаров и расчет итоговой стоимости с учетом промокода.';
 
   const heroBtn = document.createElement('a');
   heroBtn.className = 'hero-btn';
@@ -87,7 +87,7 @@ export function renderAbout(): HTMLElement {
       </div>
     </div>
     <div class="team-role">Frontend-разработчик</div>
-    <p class="team-desc">Занимается разработкой каталога, реализацией поиска, фильтрации, хедера и кнопки добавления в корзину.</p>
+    <p class="team-desc">Занимается разработкой каталога, реализацией поиска, фильтрации, хедера, а также разработкой дизайна проекта.</p>
   `;
 
   teamGrid.append(cardPartner, cardSophia);
@@ -104,7 +104,7 @@ export function renderAbout(): HTMLElement {
 
   const ctaText = document.createElement('p');
   ctaText.className = 'cta-text';
-  ctaText.textContent = 'Романы, фантастика и детективы — выбирайте по настроению.';
+  ctaText.textContent = 'Детективы, антиутопии и ужасы — выбирайте по настроению.';
 
   ctaContent.append(ctaTitle, ctaText);
 
