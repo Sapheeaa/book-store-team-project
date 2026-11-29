@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 export default defineConfig({
   // base: базовый путь, по которому сайт будет развёрнут.
   // './' → относительные URL ассетов → сайт работает из любой папки
-  base: './',
+  base: '/book-store-team-project/',
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
