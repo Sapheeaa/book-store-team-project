@@ -1,3 +1,5 @@
+import cartIcon from '@/assets/icon/cart.png';
+import bookIcon from '@/assets/icon/book.png';
 import type { RoutePath } from '@/types';
 import { createCartCount } from './cartCount';
 
@@ -18,7 +20,7 @@ export function createHeader(currentPage: RoutePath = '/'): HTMLElement {
   const logoImg = document.createElement('img');
   logoImg.className = 'header-logo-icon';
   logoImg.alt = 'Logo';
-  logoImg.src = '/images/book.png';
+  logoImg.src = bookIcon;
 
   const logoTitle = document.createElement('h1');
   logoTitle.textContent = 'Book Shop';
@@ -56,7 +58,7 @@ export function createHeader(currentPage: RoutePath = '/'): HTMLElement {
   cartDiv.className = 'header-cart';
 
   const cartImg = document.createElement('img');
-  cartImg.src = '/images/cart.png';
+  cartImg.src = cartIcon;
   cartImg.alt = 'Cart';
   cartImg.className = 'header-cart-icon';
 
