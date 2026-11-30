@@ -5,7 +5,7 @@
 ## Разработчики проекта
 
 - Гузаллия Рамазанова ([GuzalliiaR](https://github.com/GuzalliiaR));
-- София Лукьянчик ([Sapheeaa](https://github.com/Sapheeaa]));
+- София Лукьянчик ([Sapheeaa](https://github.com/Sapheeaa));
 
 ## Информация о проекте
 
