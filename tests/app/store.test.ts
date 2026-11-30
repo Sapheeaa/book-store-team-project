@@ -6,6 +6,9 @@ import {
   addBookToCart,
   clearCart,
   removeBookFromCart,
+  decreaseBookInCart,
+  increaseBookInCart,
+  getOrderPrice,
 } from '@/app/store';
 import type { Book } from '@/types';
 
@@ -19,7 +22,7 @@ const mockBook: Book = {
   description: 'Мистический триллер Паланика о песне, способной убивать.',
 };
 
-const anotherBook: Book = { ...mockBook, id: '4', title: 'Сияние' };
+const anotherBook: Book = { ...mockBook, id: '4', title: 'Сияние', price: 33 };
 
 beforeEach(() => {
   clearCart();
@@ -95,5 +98,107 @@ describe('isInCart', () => {
     addBookToCart(mockBook);
     removeBookFromCart(mockBook);
     expect(isInCart(mockBook)).toBe(false);
+  });
+});
+
+describe('decreaseBookInCart', () => {
+  it('decreases quantity of existing item', () => {
+    addBookToCart(mockBook);
+    addBookToCart(mockBook);
+    decreaseBookInCart(mockBook);
+
+    expect(getBookQuantity(mockBook)).toBe(1);
+  });
+
+  it('removes item when quantity drop to 0', () => {
+    addBookToCart(mockBook);
+    decreaseBookInCart(mockBook);
+
+    expect(getCartItems()).toEqual([]);
+  });
+
+  it('does nothing when book is not in cart', () => {
+    decreaseBookInCart(mockBook);
+
+    expect(getCartItems()).toEqual([]);
+  });
+});
+
+describe('increaseBookInCart', () => {
+  it('increases quantity of existing item', () => {
+    addBookToCart(mockBook);
+    increaseBookInCart(mockBook);
+
+    expect(getBookQuantity(mockBook)).toBe(2);
+  });
+
+  it('does nothing when book is not in cart', () => {
+    increaseBookInCart(mockBook);
+
+    expect(getCartItems()).toEqual([]);
+  });
+});
+
+describe('removeBookFromCart', () => {
+  it('removes only the target book', () => {
+    addBookToCart(mockBook);
+    addBookToCart(anotherBook);
+
+    removeBookFromCart(mockBook);
+
+    expect(getCartItems()).toEqual([{ book: anotherBook, quantity: 1 }]);
+  });
+});
+
+describe('clearCart', () => {
+  it('removes all items from the cart', () => {
+    addBookToCart(mockBook);
+    addBookToCart(anotherBook);
+
+    clearCart();
+
+    expect(getCartItems()).toEqual([]);
+  });
+
+  it('does not throw when the cart is already empty', () => {
+    expect(() => clearCart()).not.toThrow();
+    expect(getCartItems()).toEqual([]);
+  });
+});
+
+describe('getOrderPrice', () => {
+  it('returns 0 for an empty cart', () => {
+    expect(getOrderPrice()).toBe(0);
+  });
+
+  it('returns the price of a single copy', () => {
+    addBookToCart(anotherBook);
+
+    expect(getOrderPrice()).toBe(33);
+  });
+
+  it('multiplies the price by quantity', () => {
+    addBookToCart(anotherBook);
+    addBookToCart(anotherBook);
+    addBookToCart(anotherBook);
+
+    expect(getOrderPrice()).toBe(99);
+  });
+
+  it('sums prices across different books', () => {
+    addBookToCart(mockBook); // 20
+    addBookToCart(anotherBook); // 33
+    addBookToCart(anotherBook); // 33 × 2 = 66
+
+    expect(getOrderPrice()).toBe(20 + 66);
+  });
+
+  it('recalculates after a book is removed', () => {
+    addBookToCart(mockBook);
+    addBookToCart(anotherBook);
+
+    removeBookFromCart(anotherBook);
+
+    expect(getOrderPrice()).toBe(20);
   });
 });
